@@ -1,0 +1,49 @@
+#--------------------------#
+# By Erkläribäri           #
+#                          #
+#         CarryOn          #
+#        SKRIPT            #
+#--------------------------#
+on right click on chest:
+    if player is sneaking:
+        cancel event
+        set {_loc} to location of clicked block
+
+        set {_item} to chest
+        set {_inv} to inventory of {_item}
+
+        loop 27 times:
+            set slot (loop-number - 1) of {_inv} to slot (loop-number - 1) of inventory of clicked block
+
+        set block at {_loc} to air
+        give player {_item}
+
+
+
+
+on right click:
+    if player is sneaking:
+        if clicked block is shulker box:
+            cancel event
+            set {_loc} to location of clicked block
+
+
+            set {_type} to type of clicked block
+            set {_item} to {_type}
+            set {_inv} to inventory of {_item}
+
+            loop 27 times:
+                set slot (loop-number - 1) of {_inv} to slot (loop-number - 1) of inventory of clicked block
+
+            set block at {_loc} to air
+            give player {_item}
+
+
+
+
+on right click on ender chest:
+    if player is sneaking:
+        cancel event
+        set block at location of clicked block to air
+        give player 1 ender chest 
+    
